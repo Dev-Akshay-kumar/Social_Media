@@ -3,15 +3,13 @@ import React, { useEffect } from 'react'
 
 export default function Dashboard() {
 
-    const router =useRouter();
+    const router = useRouter();
 
-    useEffect(()=>{
-        if(localStorage.getItem('token')===null){
-            router.push("/login");
-        }
-    })
+    useEffect(() => {
+        router.replace("/");
+    }, [router]);
 
-  return (
-    <div>Dashboard</div>
-  )
+    return (
+        <div>Redirecting...</div>
+    )
 }

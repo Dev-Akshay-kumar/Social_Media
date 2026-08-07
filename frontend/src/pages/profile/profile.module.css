@@ -1,0 +1,273 @@
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hint {
+    text-align: center;
+    color: #777777;
+    padding: 3rem;
+}
+
+.header {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cover {
+    height: 140px;
+    background: linear-gradient(135deg, #00488b, #0a7bd3);
+}
+
+.headerRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.2rem;
+    padding: 0 1.5rem 1.5rem;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    margin-top: -55px;
+    background: #ffffff;
+}
+
+.headerInfo {
+    flex: 1;
+}
+
+.name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #222222;
+}
+
+.headline {
+    font-size: 0.95rem;
+    color: #444444;
+    margin-top: 0.2rem;
+}
+
+.meta {
+    font-size: 0.85rem;
+    color: #777777;
+    margin-top: 0.2rem;
+}
+
+.bio {
+    font-size: 0.9rem;
+    color: #555555;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+}
+
+.headerActions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.actionButton {
+    background: #00488b;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 0.5rem 1.4rem;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.actionButton:hover {
+    background: #003a6e;
+}
+
+.actionButtonOutline {
+    border: 1px solid #00488b;
+    color: #00488b;
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 0.45rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.actionButtonOutline:hover {
+    background: #eef4fb;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.cardTitle {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #222222;
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.cardTitle:first-child {
+    margin-top: 0;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+.fieldFull {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+.input {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+    background: #f9f9f9;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #00488b;
+    background: #ffffff;
+}
+
+.inputSmall {
+    width: 90px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+}
+
+.textarea {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+    min-height: 90px;
+    resize: vertical;
+    background: #f9f9f9;
+}
+
+.section {
+    margin-top: 1.2rem;
+}
+
+.subRow {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.addButton {
+    color: #00488b;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.remove {
+    color: #d0312e;
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.editActions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
+
+.empty {
+    color: #999999;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+}
+
+.listItem {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 0.8rem;
+}
+
+.listItem:last-of-type {
+    border-bottom: none;
+}
+
+.listTitle {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333333;
+}
+
+.listMeta {
+    font-size: 0.85rem;
+    color: #777777;
+}
+
+.message {
+    color: #d0312e;
+    font-size: 0.85rem;
+}
+
+@media only screen and (max-width: 600px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .headerRow {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .headerActions {
+        align-items: center;
+    }
+}

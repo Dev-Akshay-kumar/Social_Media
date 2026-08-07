@@ -14,7 +14,18 @@ const convertUserDataToPDF = async (userData) => {
     const writeStream = fs.createWriteStream("uploads/" + outputPath);
     doc.pipe(writeStream);
 
-    doc.image(`uploads/${userData.userId.profilePicture}`, { align: 'center', width: 100 });
+    const picture = userData.userId.profilePicture;
+    if (picture && !picture.startsWith("http")) {
+        doc.image(`uploads/${picture}`, { align: 'center', width: 100 });
+    } else if (picture) {
+        try {
+            const res = await fetch(picture);
+            const buffer = Buffer.from(await res.arrayBuffer());
+            doc.image(buffer, { align: 'center', width: 100 });
+        } catch (e) {
+            console.log("Could not load remote profile picture:", e.message);
+        }
+    }
     doc.moveDown(2);
     doc.fontSize(14).text(`Name: ${userData.userId.name}`);
     doc.fontSize(14).text(`Username: ${userData.userId.username}`);
@@ -140,7 +151,7 @@ const upadateUserProfile = async (req, res) => {
 };
 const getUserAndProfile = async (req, res) => {
     try {
-        const { token } = req.body;
+        const token = req.query.token || req.body?.token;
 
         const user = await User.findOne({ token });
         if (!user) {
@@ -149,9 +160,19 @@ const getUserAndProfile = async (req, res) => {
         const userProfile = await Profile.findOne({ userId: user._id })
             .populate("userId", "name email username profilePicture");
 
-        Object.assign(userProfile, { user: user });
-
-        res.status(200).json({ userProfile });
+        res.status(200).json({
+            userProfile: {
+                ...userProfile.toObject(),
+                user: {
+                    _id: user._id,
+                    name: user.name,
+                    username: user.username,
+                    email: user.email,
+                    profilePicture: user.profilePicture,
+                    createdAt: user.createdAt,
+                },
+            },
+        });
     }
     catch (error) {
         console.log(error);
@@ -195,6 +216,10 @@ const downloadProfile = async (req, res) => {
         const user_Id = req.query.id;
         const userProfile = await Profile.findOne({ userId: user_Id }).populate("userId", "name email username profilePicture");
 
+        if (!userProfile) {
+            return res.status(404).json({ message: "Profile not found" });
+        }
+
         const outputPath = await convertUserDataToPDF(userProfile);
 
         return res.status(200).json({ "message": outputPath });
@@ -218,16 +243,29 @@ const sendConnectionRequest = async (req, res) => {
         if(!connectionUser){
             return res.status(404).json({message:"connection user not found"});
         }
-        const existingRequest= await ConnectionRequest({
-            userId:user._id,
-            connectionId:connectionUser._id
-        })
-        if(existingRequest){
-            return res.status(400).json({message:"Request already sent"});
+        if (user._id.toString() === connectionUser._id.toString()) {
+            return res.status(400).json({ message: "You cannot send a connection request to yourself" });
         }
+        const existingRequest = await ConnectionRequest.findOne({
+            $or: [
+                { userId: user._id, connectionId: connectionUser._id },
+                { userId: connectionUser._id, connectionId: user._id },
+            ],
+        });
+        if(existingRequest){
+            if (existingRequest.status_accepted === true) {
+                return res.status(400).json({ message: "You are already connected" });
+            }
+            return res.status(400).json({ message: "Request already sent" });
+        }
+        const requestPair = [user._id, connectionUser._id]
+            .sort((a, b) => String(a).localeCompare(String(b)))
+            .map(String)
+            .join(":");
         const request = new ConnectionRequest({
-            userId:user._id,
-            connectionId:connectionUser._id
+            userId: user._id,
+            connectionId: connectionUser._id,
+            requestPair,
         });
         await request.save();
         return res.status(200).json({message:"request sent"})
@@ -238,7 +276,7 @@ const sendConnectionRequest = async (req, res) => {
 
 const getMyConnectionsRequest = async (req, res) => {
     try {
-        const { token } = req.body;
+        const token = req.query.token || req.body?.token;
 
         const user = await User.findOne({ token });
 
@@ -266,7 +304,7 @@ const getMyConnectionsRequest = async (req, res) => {
 
 const whatAreMyConnections = async (req, res) => {
     try {
-        const { token } = req.body;
+        const token = req.query.token || req.body?.token;
 
         const user = await User.findOne({ token });
 
@@ -277,7 +315,8 @@ const whatAreMyConnections = async (req, res) => {
         }
 
         const requests = await ConnectionRequest.find({
-            connectionId: user._id
+            connectionId: user._id,
+            status_accepted: null,
         }).populate(
             "userId",
             "name username email profilePicture"
@@ -293,6 +332,37 @@ const whatAreMyConnections = async (req, res) => {
         });
     }
 };
+const getMyConnections = async (req, res) => {
+    try {
+        const token = req.query.token || req.body?.token;
+
+        const user = await User.findOne({ token });
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        const sent = await ConnectionRequest.find({
+            userId: user._id,
+            status_accepted: true,
+        }).populate("connectionId", "name username email profilePicture");
+
+        const received = await ConnectionRequest.find({
+            connectionId: user._id,
+            status_accepted: true,
+        }).populate("userId", "name username email profilePicture");
+
+        const connections = [
+            ...sent.map((r) => r.connectionId),
+            ...received.map((r) => r.userId),
+        ];
+
+        res.status(200).json({ connections });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
+
 const acceptConnectionRequest= async(req,res)=>{
     try {
         const { token ,requestId,action_type } = req.body;
@@ -304,18 +374,14 @@ const acceptConnectionRequest= async(req,res)=>{
                 message: "User not found"
             });
         }
-        const connection = await ConnectionRequest.find({
+        const connection = await ConnectionRequest.findOne({
             _id: requestId
         });
         if(!connection){
             return res.status(404).json({message:"connection not found"});
         }
 
-        if(action_type=='accepted'){
-            connection.status_accepted=true;
-        }else{
-            connection.status_accepted=false;
-        }
+        connection.status_accepted = action_type === 'accepted';
         await connection.save();
         return res.json({message:"Request updated"})
     }
@@ -327,5 +393,5 @@ const acceptConnectionRequest= async(req,res)=>{
 }
 
 export { register, login, upadateProfilePicture, upadateUserProfile, getUserAndProfile, upadateProfileData, getAllUsersProfile, downloadProfile,sendConnectionRequest
-, getMyConnectionsRequest, whatAreMyConnections, acceptConnectionRequest
+, getMyConnectionsRequest, whatAreMyConnections, acceptConnectionRequest, getMyConnections
  };

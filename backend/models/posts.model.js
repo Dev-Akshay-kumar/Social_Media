@@ -10,6 +10,7 @@ const postSchema = new mongoose.Schema({
     media: {type: String, default: ''},
     active: {type: Boolean, default: true},
     fileType: {type: String, default: ''},
+    likedBy: [{type: mongoose.Schema.Types.ObjectId, ref: "User"}],
 });
 
 const Post = mongoose.model("Post", postSchema);

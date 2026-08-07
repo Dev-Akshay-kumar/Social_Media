@@ -1,4 +1,4 @@
-import NavBarComponent from "@/Components/navbar";
+import NavBarComponent from "@/components/navbar";
 import React from "react";
 
 function UserLayout({ children }) {

@@ -1,14 +1,11 @@
-
-// steps for state management in Redux:
-// submit action
-// handle action to its reducer
-// register here -> reducer
 import authReducer from "./reducer/authReducer/index.js";
+import postReducer from "./reducer/postReducer/index.js";
 const { configureStore } = require("@reduxjs/toolkit");
 
 const store = configureStore({
   reducer: {
-    auth:authReducer,
+    auth: authReducer,
+    post: postReducer,
   },
 });
 export default store;

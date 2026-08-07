@@ -1,0 +1,109 @@
+.container {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.userInfo {
+    flex: 1;
+    cursor: pointer;
+}
+
+.name {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #222222;
+}
+
+.username {
+    font-size: 0.8rem;
+    color: #777777;
+}
+
+.time {
+    font-size: 0.75rem;
+    color: #999999;
+}
+
+.delete {
+    font-size: 0.75rem;
+    color: #d0312e;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.body {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    color: #333333;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.media {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 0.7rem;
+    background: #f3f3f3;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 0.7rem;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 0.6rem;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+}
+
+.action:hover {
+    background: #f3f3f3;
+}
+
+.actionIcon {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+.likedAction {
+    background: #eef4fb;
+}
+
+.likedIcon {
+    color: #00488b;
+    font-weight: bold;
+}
+
+.count {
+    font-size: 0.8rem;
+    color: #777777;
+}

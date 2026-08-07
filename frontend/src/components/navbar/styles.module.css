@@ -1,24 +1,162 @@
 .container {
-    padding: 1.2rem;
+    padding: 1rem 2rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .navBar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 1rem;
 }
 
 .navBarOptionContainer {
     display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.navLinks {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.navLink {
+    font-weight: 600;
+    cursor: pointer;
+    color: #555555;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.navLink:hover {
+    color: #00488b;
+}
+
+.activeLink {
+    font-weight: bold;
+    cursor: pointer;
+    color: #00488b;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #00488b;
+    padding-bottom: 0.2rem;
+}
+
+.navUser {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #00488b;
+}
+
+.logoutLink {
+    font-weight: bold;
+    cursor: pointer;
+    color: #d0312e;
+    font-size: 0.9rem;
+}
+
+.logoutLink:hover {
+    text-decoration: underline;
+}
+
+.searchWrapper {
+    position: relative;
+    flex: 1;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 0.55rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+    background: #f3f3f3;
+}
+
+.searchInput:focus {
+    background: #ffffff;
+    border-color: #00488b;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    z-index: 200;
+    overflow: hidden;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.resultItem {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+}
+
+.resultItem:hover {
+    background: #f3f3f3;
+}
+
+.resultAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.resultName {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #222222;
+}
+
+.resultUsername {
+    font-size: 0.75rem;
+    color: #777777;
+}
+
+.noResults {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    color: #999999;
+    text-align: center;
 }
 
 .buttonJoin {
-   background: #00488b;
-   border-radius: 10px; 
-   padding-block: 0.6rem;
-   padding-inline: 1.2rem;
-   color: white;
-   font-size: 0.7rem;
-   cursor: pointer;
-   font-weight: bold;
+    background: #00488b;
+    border-radius: 10px;
+    padding-block: 0.6rem;
+    padding-inline: 1.2rem;
+    color: white;
+    font-size: 0.7rem;
+    cursor: pointer;
+    font-weight: bold;
 }

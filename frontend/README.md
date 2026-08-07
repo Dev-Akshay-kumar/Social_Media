@@ -1,40 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# TalentHub — Frontend
 
-## Getting Started
+Next.js 16 client for the TalentHub professional social network. Selectors, search, feed, profiles, and networking all talk to the Express backend at `http://localhost:8080`.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** — Pages Router
+- **React 19**
+- **Redux Toolkit + React-Redux** — global state (auth, posts)
+- **Axios** — HTTP client (single shared instance)
+- **CSS Modules** — per-component scoped styling (Poppins)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd frontend
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Make sure the backend is running first — see [backend/README.md](../backend/README.md).
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+> The API base URL is `http://localhost:8080` (see `src/config/index.jsx`). To use a different host, change it there or point the axios instance at `process.env.NEXT_PUBLIC_API_URL` later.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Pages
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+| Route         | File                 | Description                                      |
+| ------------- | -------------------- | ------------------------------------------------ |
+| `/`           | `pages/index.jsx`    | Landing page (logged out) / feed (logged in)    |
+| `/login`      | `pages/login`        | Sign in & sign up                                |
+| `/profile`    | `pages/profile`      | My profile — header, edit form, experience, education, my posts, resume |
+| `/user/[id]`  | `pages/user/[id]`    | Another user's profile + "Connect"               |
+| `/network`    | `pages/network`      | Connections / People / Received / Sent tabs     |
+| `/dashboard`  | `pages/dashboard`    | Redirects to `/`                                |
+| `/blog`       | `pages/blog`         | Placeholder                                     |
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- **Auth flow** — login/register thunks persist `token` to `localStorage`; pages gate on it.
+- **Feed** — create text/media posts, like/unlike (per-user toggle), comment add/delete.
+- **Search** — navbar search by name/username with live dropdown (logged-in only).
+- **Network** — connect, accept/reject requests, browse people, accepted connections list.
+- **Profiles** — avatar upload, editable work/education, PDF resume download.
+- **Home feed extras** — "People you may know" suggestion list + live connection/request counts.
 
-To learn more about Next.js, take a look at the following resources:
+## Redux Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+```
+src/config/redux/
+├── store.js                    # configureStore (auth + post reducers)
+├── action/
+│   ├── authAction/index.js     # login, register, profile, connections thunks
+│   └── postAction/index.js     # posts, likes, comments thunks
+└── reducer/
+    ├── authReducer/index.js    # auth + allUsers + connections + requests
+    └── postReducer/index.js    # posts + comments cache
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Components
 
-## Deploy on Vercel
+| Component | Path                     | Notes                       |
+| --------- | ------------------------ | --------------------------- |
+| Navbar    | `components/navbar`       | Links, search dropdown, avatar, logout |
+| CreatePost | `components/createPost` | Text + media upload with preview |
+| PostCard  | `components/postCard`     | Like/comment/delete, media render |
+| CommentSection | `components/commentSection` | Comment list + input |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+```bash
+npm run dev      # start dev server
+npm run build    # production build
+npm run start    # run production build
+npm run lint     # eslint
+```
+
+## Notes
+
+- Uploaded media/avatars are served by the backend (e.g. `http://localhost:8080/<filename>`); `src/config/index.jsx` exposes `mediaUrl()` to build those URLs.
+- Auth state syncs from `localStorage` after mount (`markLoggedIn`) to avoid SSR hydration mismatches.
+- UI uses `<img>` (lint warnings are expected and match project convention).

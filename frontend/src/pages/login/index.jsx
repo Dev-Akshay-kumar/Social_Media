@@ -4,18 +4,14 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./style.module.css";
 import { loginUser, registerUser } from "@/config/redux/action/authAction";
-import { register } from "next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup";
-import { style } from "@/styles/Home.module.css";
 import { emptyMessage } from "@/config/redux/reducer/authReducer";
 
 function LoginComponent() {
   const authState = useSelector((state) => state.auth);
-
   const router = useRouter();
-
   const dispatch = useDispatch();
 
-  const [userLoginMethod, setUserLoginMethod] = useState(false);
+  const [userLoginMethod, setUserLoginMethod] = useState(true);
 
   const [email, setEmailAddress] = useState("");
   const [password, setPassword] = useState("");
@@ -24,27 +20,25 @@ function LoginComponent() {
 
   useEffect(() => {
     if (authState.loggedIn) {
-      router.push("/dashboard");
+      router.push("/");
     }
-  }, [authState.loggedIn]);
+  }, [authState.loggedIn, router]);
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
-      router.push("/dashboard");
+      router.push("/");
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     dispatch(emptyMessage());
-  }, [userLoginMethod]);
+  }, [userLoginMethod, dispatch]);
 
   const handleRegister = () => {
-    console.log("registering...");
     dispatch(registerUser({ username, password, email, name }));
   };
 
   const handleLogin = () => {
-    console.log("login...");
     dispatch(loginUser({ email, password }));
   };
 
@@ -54,11 +48,10 @@ function LoginComponent() {
         <div className={styles.cardContainer}>
           <div className={styles.cardContainer_left}>
             <p className={styles.cardLeft_heading}>
-              {" "}
               {userLoginMethod ? "Sign In" : "Sign Up"}
             </p>
-            <p style={{ color: authState.isError ? "red" : "green" }}>
-              {authState.message.message}
+            <p style={{ color: authState.isError ? "red" : "green", fontSize: "0.85rem", minHeight: "1.2rem" }}>
+              {authState.message || ""}
             </p>
 
             <div className={styles.inputContainers}>
@@ -90,7 +83,7 @@ function LoginComponent() {
               <input
                 onChange={(e) => setPassword(e.target.value)}
                 className={styles.inputField}
-                type="text"
+                type="password"
                 placeholder="Password"
               />
 
@@ -111,7 +104,7 @@ function LoginComponent() {
 
           <div className={styles.cardContainer_right}>
             {userLoginMethod ? (
-              <p>Don't Have an Account?</p>
+              <p>Don&apos;t Have an Account?</p>
             ) : (
               <p>Already Have an Account?</p>
             )}

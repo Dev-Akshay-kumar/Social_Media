@@ -18,12 +18,12 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 app.use("/", postRotes);
 app.use("/", userRotes);
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT;
 
 
 const start = async () => {
 
-    await mongoose.connect('mongodb+srv://akshaymahato699_db_user:1Lm6Vw2N2OtFNcpE@cluster0.d4yrxih.mongodb.net/?appName=Cluster0');
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
     app.listen(PORT, () => {

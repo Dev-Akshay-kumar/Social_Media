@@ -1,0 +1,97 @@
+.container {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.inputRow {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+    background: #f3f3f3;
+}
+
+.input:focus {
+    background: #ffffff;
+    border-color: #00488b;
+}
+
+.sendButton {
+    background: #00488b;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.45rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sendButton:hover {
+    background: #003a6e;
+}
+
+.list {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.comment {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.commentBody {
+    flex: 1;
+    background: #f3f3f3;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+}
+
+.commentName {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #222222;
+}
+
+.commentTime {
+    font-weight: normal;
+    color: #999999;
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+}
+
+.commentText {
+    font-size: 0.85rem;
+    color: #444444;
+    word-break: break-word;
+}
+
+.delete {
+    font-size: 0.7rem;
+    color: #d0312e;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-top: 0.3rem;
+}

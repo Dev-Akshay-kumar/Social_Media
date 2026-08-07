@@ -1,5 +1,5 @@
 import express from "express";
-import { acceptConnectionRequest, getMyConnectionsRequest, register, whatAreMyConnections } from "../controllers/user.controller.js";
+import { acceptConnectionRequest, getMyConnections, getMyConnectionsRequest, register, whatAreMyConnections } from "../controllers/user.controller.js";
 import { login } from "../controllers/user.controller.js";
 import multer from "multer";
 import { upadateProfilePicture } from "../controllers/user.controller.js";
@@ -33,5 +33,6 @@ router.route("/user/download_resume").get(downloadProfile);
 router.route("/send_connection_request").post(sendConnectionRequest);
 router.route("/getConnectionsRequests").get(getMyConnectionsRequest);
 router.route("/user_connection_request").get(whatAreMyConnections);
+router.route("/my_connections").get(getMyConnections);
 router.route("/accept_connection_request").post(acceptConnectionRequest);
 export default router;  
