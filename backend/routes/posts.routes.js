@@ -4,16 +4,9 @@ import {createPost} from "../controllers/posts.controller.js";
 import multer from "multer";
 const router = express.Router();
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, "uploads/");
-    },
-    filename: function (req, file, cb) {
-        cb(null, Date.now() + "-" + file.originalname);
-    }
-});
+const storage = multer.memoryStorage();
 
-const upload = multer({ storage });
+const upload = multer({ storage, limits: { fileSize: 25 * 1024 * 1024 } });
 
 router.get("/", constCheckConnectionStatus);
 router.post("/post", upload.single("media"), createPost);

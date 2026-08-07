@@ -2,29 +2,30 @@ import bcrypt from "bcrypt";
 import User from "../models/user.model.js";
 import crypto from "crypto";
 import Profile from "../models/profile.model.js";
-import fs from "fs";
 import PDFDocument from "pdfkit";
 import { connections } from "mongoose";
 import ConnectionRequest from "../models/connections.model.js";
+import { getFileBuffer, storeFile } from "../utils/gridfs.js";
 
 const convertUserDataToPDF = async (userData) => {
     const doc = new PDFDocument();
 
-    const outputPath = crypto.randomBytes(16).toString('hex') + '.pdf';
-    const writeStream = fs.createWriteStream("uploads/" + outputPath);
-    doc.pipe(writeStream);
+    const chunks = [];
+    doc.on("data", (chunk) => chunks.push(chunk));
 
     const picture = userData.userId.profilePicture;
-    if (picture && !picture.startsWith("http")) {
-        doc.image(`uploads/${picture}`, { align: 'center', width: 100 });
-    } else if (picture) {
-        try {
+    try {
+        if (picture && /^[a-f\d]{24}$/i.test(picture) && (await getFileBuffer(picture))) {
+            doc.image(await getFileBuffer(picture), { align: 'center', width: 100 });
+        } else if (picture && !picture.startsWith("http")) {
+            doc.image(`uploads/${picture}`, { align: 'center', width: 100 });
+        } else if (picture) {
             const res = await fetch(picture);
             const buffer = Buffer.from(await res.arrayBuffer());
             doc.image(buffer, { align: 'center', width: 100 });
-        } catch (e) {
-            console.log("Could not load remote profile picture:", e.message);
         }
+    } catch (e) {
+        console.log("Could not load profile picture:", e.message);
     }
     doc.moveDown(2);
     doc.fontSize(14).text(`Name: ${userData.userId.name}`);
@@ -38,7 +39,9 @@ const convertUserDataToPDF = async (userData) => {
         doc.fontSize(12).text(`${index + 1}. Company: ${work.company}, Position: ${work.position}, Years: ${work.years}`);
     });
     doc.end();
-    return outputPath;
+    await new Promise((resolve) => doc.on("end", resolve));
+    const pdfBuffer = Buffer.concat(chunks);
+    return await storeFile(pdfBuffer, { filename: "resume.pdf", contentType: "application/pdf" });
 }
 
 const register = async (req, res) => {
@@ -113,7 +116,8 @@ const upadateProfilePicture = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
-        user.profilePicture = req.file.filename;
+        const id = await storeFile(req.file.buffer, { filename: req.file.originalname, contentType: req.file.mimetype });
+        user.profilePicture = id;
         await user.save();
         res.status(200).json({ message: "Profile picture updated successfully" });
     } catch (error) {

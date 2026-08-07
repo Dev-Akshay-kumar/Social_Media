@@ -1,6 +1,7 @@
 import Post from "../models/posts.model.js";
 import User from "../models/user.model.js";
 import Comment from "../models/comments.model.js";
+import { storeFile } from "../utils/gridfs.js";
 export const constCheckConnectionStatus = async (req, res) => {
     res.status(200).json({ message: "Connection status checked successfully" });
 };
@@ -13,10 +14,13 @@ export const createPost = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
+        const mediaId = req.file
+            ? await storeFile(req.file.buffer, { filename: req.file.originalname, contentType: req.file.mimetype })
+            : "";
         const post = new Post({
             userId: user._id,
             body: req.body.body,
-            media: req.file != undefined ? req.file.filename : "",
+            media: mediaId,
             fileType: req.file != undefined ? req.file.mimetype.split('/')[1] : "",
         });
         await post.save();

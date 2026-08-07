@@ -6,6 +6,7 @@ import dns from "dns";
 import fs from "fs";
 import postRotes from "./routes/posts.routes.js";
 import userRotes from "./routes/users.rotes.js";
+import { streamFile } from "./utils/gridfs.js";
 
 dotenv.config();
 
@@ -22,6 +23,17 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 app.use("/", postRotes);
 app.use("/", userRotes);
+
+app.get("/:filename", async (req, res, next) => {
+    const { filename } = req.params;
+    if (!/^[a-f\d]{24}$/i.test(filename)) return next();
+    try {
+        const served = await streamFile(res, filename);
+        if (!served) next();
+    } catch (error) {
+        next();
+    }
+});
 
 const PORT = process.env.PORT;
 
