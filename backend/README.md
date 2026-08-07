@@ -27,6 +27,7 @@ Create `backend/.env`:
 
 ```env
 MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?appName=Cluster0
+CORS_ORIGIN=https://your-frontend-domain.com   # optional; defaults to allow all
 ```
 
 > If `MONGODB_URI` is missing, the server falls back to a hardcoded connection string in `index.js`.

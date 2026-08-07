@@ -3,14 +3,19 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import dns from "dns";
+import fs from "fs";
 import postRotes from "./routes/posts.routes.js";
 import userRotes from "./routes/users.rotes.js";
+
+dotenv.config();
+
 const app=express();
 
-app.use(cors());
-dotenv.config();
+app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+if (!fs.existsSync("uploads")) fs.mkdirSync("uploads", { recursive: true });
 app.use(express.static("uploads"));
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
