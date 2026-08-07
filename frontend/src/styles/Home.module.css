@@ -37,7 +37,8 @@
 }
 
 .heroTitle .accent {
-    color: #385a6e;
+    background: none;
+    -webkit-text-fill-color: #8f7a63;
 }
 
 .heroSub {
@@ -76,11 +77,11 @@
 
 .buttonOutline {
     width: fit-content;
-    cursor: pointer;
+    cursor: pointer;    
     user-select: none;
     transition: all 0.2s;
-    border: 2px solid #385a6e;
-    color: #385a6e;
+    border: 2px solid #8f7a63;
+    color: #8f7a63;
     font-weight: bold;
     font-size: 1rem;
     padding-inline: 1.6rem;
@@ -89,7 +90,7 @@
 }
 
 .buttonOutline:hover {
-    background: #385a6e;
+    background: #8f7a63;
     color: white;
 }
 
