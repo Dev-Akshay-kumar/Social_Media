@@ -12,7 +12,11 @@ dotenv.config();
 
 const app=express();
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
+const corsOrigin = (process.env.CORS_ORIGIN || "https://social-media-lyart-nine-88.vercel.app,http://localhost:3000")
+    .split(",")
+    .map((o) => o.trim());
+
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
